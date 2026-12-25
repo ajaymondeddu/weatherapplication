@@ -1,0 +1,128 @@
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.header{
+    background-color: #4A90E2;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 500px;
+}
+
+.header h2 {
+    margin-top: 0px;
+}
+
+.aside{
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 20px;
+    width:300px;
+    box-sizing: border-box;
+    position: absolute;
+    background-color: #F4F6F9;
+    top: 100px;
+    bottom: 0;
+    left: 0;
+}
+.aside-details{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+.aside-details label{
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.aside-details input{
+    border-radius: 4px;
+    border: none;
+    padding: 5px 10px;
+}
+
+.aside-details button{
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    width: max-content;
+    background-color: rgb(0, 162, 255);
+    color: whitesmoke;
+}
+
+.aside-details button:hover{
+    background-color: blue;
+}
+
+
+
+
+.main{
+    background-color:#DCE7F3;
+    position: absolute;
+    top: 100px;
+    left: 300px;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background-color: #E3F2FD;
+    width: 500px;
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: min(100%, 420px);
+    box-sizing: border-box;
+    padding: 24px;
+    border-radius: 16px;
+    background: #16425b;
+    color: #fff;
+}
+
+.card p,
+.card h3,
+.card dd {
+    margin: 0;
+}
+
+.card-weather {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.temp {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid #ffffff55;
+}
+
+.card-details dd {
+    font-size: 1.25rem;
+    font-weight: 600;
+}

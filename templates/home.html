@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <title>Weather Application</title>
+</head>
+<body>
+    <div class="layout">
+        <header class="header">
+            <h2>Weather Dashboard</h2>
+        </header>
+
+        <aside class="aside">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <div class="aside-details">
+                    <label for="city">Enter Your City</label>
+                    <input type="text" id="city" name="city" placeholder="Ex: Hyderabad, New York" required>
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </aside>
+
+        <main class="main">
+            {% if status == 'success' %}
+            <div class="card">
+                <div class="card-head">
+                    <h3>{{ city }}, {{ country }}</h3>
+                    <p>{{ date_time }}</p>
+                </div>
+
+                <div class="card-weather">
+                    <img src="https://openweathermap.org/img/wn/{{ icon }}@2x.png" alt="{{ description }}">
+                    <div>
+                        <p class="temp">{{ temp }}°C</p>
+                        <p>{{ temp_F }}°F</p>
+                        <p>{{ description }}</p>
+                    </div>
+                </div>
+
+                <dl class="card-details">
+                    <div><dt>Feels like</dt><dd>{{ feels_like }}°C</dd></div>
+                    <div><dt>Humidity</dt><dd>{{ humidity }}%</dd></div>
+                    <div><dt>Wind</dt><dd>{{ wind }} km/h</dd></div>
+                    <div><dt>Visibility</dt><dd>{{ visibility }}</dd></div>
+                </dl>
+            </div>
+            {% elif status == 'not_found' %}
+            <p class="message">City not found. Check the spelling and try again.</p>
+            {% elif status == 'error' %}
+            <p class="message">Couldn't load the weather. Please try again shortly.</p>
+            {% else %}
+            <p class="message">Search for a city to see its weather.</p>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>
